@@ -50,7 +50,7 @@ window.ROLLOUT_LINKS = {
 ------------------------------------------------------------------ */
 window.VIDEOS = {
   overview:  { part: 1, title: "Rolling Out Ninety Across Your Organization",        duration: "1:10", youtubeId: null },
-  prep:      {          title: "Preparation in Ninety",                               duration: null,   youtubeId: null }, // planned
+  prep:      {          title: "Preparation in Ninety",                               duration: "3:02", youtubeId: null },
   setup:     { part: 2, title: "Setting Up Your Ninety Account: Teams, Roles, and Observers", duration: "4:45", youtubeId: null },
   l10:       { part: 3, title: "Setting Up Your Team's Level 10 Meeting™",            duration: "6:21", youtubeId: null },
   quarterly: { part: 4, title: "Department Quarterly and Annual Planning",            duration: "4:36", youtubeId: null },
