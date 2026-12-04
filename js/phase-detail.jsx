@@ -383,10 +383,12 @@ const LinkArrow = () => (
 );
 
 /* Rollout Series videos (window.VIDEOS). Every one will be on YouTube;
-   youtubeId is null until it is published, and until then "Watch" is a
-   placeholder that goes nowhere and a row's "at" time is plain text. */
+   youtubeId is null until it is published. Until then a recorded video may
+   link to its Tella cut (tellaUrl), which can't deep-link to a time, so a
+   row's "at" time stays plain text. With neither, there is no link. */
 function videoHref(video, at) {
-  if (!video || !video.youtubeId) return null;
+  if (!video) return null;
+  if (!video.youtubeId) return !at && video.tellaUrl ? video.tellaUrl : null;
   let href = "https://youtu.be/" + video.youtubeId;
   if (at) {
     const p = at.split(":").map(Number);
