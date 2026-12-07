@@ -36,7 +36,7 @@
 */
 
 window.ROLLOUT_LINKS = {
-  hub:     "https://www.rolloutbook.com/rollout-resources?utm_source=ninety-rollout-tracker&utm_medium=referral",
+  hub:     "https://roadmap.rolloutbook.com/?utm_source=ninety-rollout-tracker&utm_medium=referral",
   book:    "https://www.rolloutbook.com/?utm_source=ninety-rollout-tracker&utm_medium=referral",
   checkup: "https://www.organizationalcheckup.com/",
 };
