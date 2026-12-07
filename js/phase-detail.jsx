@@ -401,52 +401,39 @@ function trackWatch(videoKey, at) {
   if (window.rtTrack) window.rtTrack("video_watch_click", { video_key: videoKey, at: at || null });
 }
 
-/* One line per video inside a "Do this in Ninety" list, above the rows it
-   walks through: "Watch: <title> · <length>", the whole line a link. It
-   mirrors the "Read this:" line at the foot of the card. Until the video is
-   published there is nothing to watch, so the line is not rendered. */
-function VideoHead({ videoKey }) {
+/* "Watch" call to action on a "Do this in Ninety" row: a play disc and the
+   word, right after the action text. It links to the Rollout Series video
+   for the row (at the row's time when the video is on YouTube). Until the
+   video is published or on Tella there is nothing to watch, so nothing
+   renders; the title is not shown, the row already says what to do. */
+function WatchLink({ videoKey, at }) {
   const v = (window.VIDEOS || {})[videoKey];
-  const href = videoHref(v);
+  const href = videoHref(v, at) || videoHref(v);
   if (!href) return null;
   return (
-    <li className="lp-vhead-li">
-      <a className="lp-vhead" href={href} target="_blank" rel="noopener" onClick={() => trackWatch(videoKey)}>
-        <span className="lp-vhead__text">
-          <span className="lp-vhead__label">Watch:</span>
-          <span className="lp-vhead__title">{v.title}</span>
-          {v.duration && <span className="lp-vhead__dur"> · {v.duration}</span>}
-        </span>
-        <span className="lp-vhead__disc" aria-hidden="true">
-          <svg width="10" height="10" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path d="M11 8 L24 16 L11 24 Z" fill="currentColor" />
-          </svg>
-        </span>
-      </a>
-    </li>
+    <a className="lp-watch" href={href} target="_blank" rel="noopener" onClick={() => trackWatch(videoKey, at)}>
+      <span className="lp-watch__disc" aria-hidden="true">
+        <svg width="9" height="9" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M11 8 L24 16 L11 24 Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span>Watch</span>
+    </a>
   );
 }
 
 function ResourceItem({ item, accent }) {
-  const v = item.video ? (window.VIDEOS || {})[item.video] : null;
-  const atHref = item.video && item.at ? videoHref(v, item.at) : null;
   return (
     <li>
       <span className={"lp-kind" + (accent ? " is-accent" : "")}>{item.kind}</span>
-      <span className="lp-rlabel">{item.label}</span>
+      <span className="lp-rlabel">
+        {item.label}
+        {item.video && <WatchLink videoKey={item.video} at={item.at} />}
+      </span>
       {/* .lp-rlist is a 3-column grid and each <li> is display:contents, so every
           item must contribute exactly three cells — otherwise the columns shift
           and a long label lands in the max-content column and blows the layout out. */}
-      {item.video && item.at ? (
-        atHref ? (
-          <a className="lp-rlink lp-rlink--at" href={atHref} target="_blank" rel="noopener"
-             onClick={() => trackWatch(item.video, item.at)}>
-            at {item.at}<LinkArrow />
-          </a>
-        ) : (
-          <span className="lp-rlink lp-rlink--none" aria-hidden="true" />
-        )
-      ) : item.url ? (
+      {item.url ? (
         <a className="lp-rlink" href={item.url} target="_blank" rel="noopener">
           {item.cta || (accent ? "How-to" : "Open")}
           <LinkArrow />
@@ -456,18 +443,6 @@ function ResourceItem({ item, accent }) {
       )}
     </li>
   );
-}
-
-/* Consecutive rows that share a video render under one VideoHead. */
-function groupByVideo(items) {
-  const out = [];
-  items.forEach((it) => {
-    const key = it.video || null;
-    const last = out[out.length - 1];
-    if (key && last && last.video === key) last.items.push(it);
-    else out.push({ video: key, items: [it] });
-  });
-  return out;
 }
 
 function ResourceSubList({ label, accent, items }) {
@@ -485,12 +460,7 @@ function ResourceSubList({ label, accent, items }) {
         <span>{label}</span>
       </h5>
       <ul className="lp-rlist">
-        {groupByVideo(items).map((g, gi) => (
-          <React.Fragment key={gi}>
-            {g.video && <VideoHead videoKey={g.video} />}
-            {g.items.map((it, i) => <ResourceItem key={i} item={it} accent={accent} />)}
-          </React.Fragment>
-        ))}
+        {items.map((it, i) => <ResourceItem key={i} item={it} accent={accent} />)}
       </ul>
     </div>
   );
@@ -1048,30 +1018,23 @@ function PhaseDetail({ phase, checkedMap, onToggleCheck, readiness, setReadiness
         .lp-rlink:hover { color: var(--color-brand-black); }
         .lp-rlink--none { padding: 0; }
 
-        /* Video line inside the Ninety list: spans all three grid columns and
-           reads like the "Read this:" line (bold label, quiet text), with the
-           play button at the right edge, in line with the rows' links. */
-        .lp-vhead {
-          grid-column: 1 / -1;
-          display: flex; align-items: center; gap: 10px;
-          justify-self: stretch;
-          margin-top: 6px;
-          font-size: 13.5px; line-height: 1.45; color: var(--fg-2);
+        /* "Watch" on a Ninety row: play disc + word, inline after the text. */
+        .lp-watch {
+          display: inline-flex; align-items: center; gap: 6px;
+          margin-left: 10px;
+          font-size: 12px; font-weight: 600;
+          color: var(--color-brand-blue);
           text-decoration: none;
+          white-space: nowrap;
+          vertical-align: 1px;
         }
-        .lp-rlist li:first-child .lp-vhead { margin-top: 0; }
-        .lp-vhead__disc {
-          flex: 0 0 auto; margin-left: auto;
-          width: 22px; height: 22px; border-radius: 50%;
+        .lp-watch__disc {
+          width: 18px; height: 18px; border-radius: 50%;
           background: var(--color-brand-blue); color: var(--color-white);
           display: grid; place-items: center; padding-left: 1px;
         }
-        .lp-vhead__text { display: inline; min-width: 0; }
-        .lp-vhead:hover .lp-vhead__disc { background: var(--color-brand-black); }
-        .lp-vhead__label { font-weight: 700; color: var(--color-brand-blue); margin-right: 6px; white-space: nowrap; }
-        .lp-vhead__title { color: var(--fg-1); font-weight: 500; }
-        .lp-vhead__dur { color: var(--fg-2); }
-        .lp-vhead:hover .lp-vhead__title { text-decoration: underline; text-underline-offset: 2px; }
+        .lp-watch:hover { color: var(--color-brand-black); }
+        .lp-watch:hover .lp-watch__disc { background: var(--color-brand-black); }
 
         .lp-pres {
           background: var(--bg-card);
