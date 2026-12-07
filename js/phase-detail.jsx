@@ -422,13 +422,13 @@ function WatchLink({ videoKey, at }) {
   );
 }
 
-function ResourceItem({ item, accent }) {
+function ResourceItem({ item, accent, watch }) {
   return (
     <li>
       <span className={"lp-kind" + (accent ? " is-accent" : "")}>{item.kind}</span>
       <span className="lp-rlabel">
         {item.label}
-        {item.video && <WatchLink videoKey={item.video} at={item.at} />}
+        {watch && <WatchLink videoKey={item.video} at={item.at} />}
       </span>
       {/* .lp-rlist is a 3-column grid and each <li> is display:contents, so every
           item must contribute exactly three cells — otherwise the columns shift
@@ -441,6 +441,32 @@ function ResourceItem({ item, accent }) {
       ) : (
         <span className="lp-rlink lp-rlink--none" aria-hidden="true" />
       )}
+    </li>
+  );
+}
+
+/* Consecutive rows that share a video form a group. A group of one row
+   carries "Watch" inline; a longer group gets a single "Watch" line under
+   its rows, so the link is not repeated on every line. */
+function groupByVideo(items) {
+  const out = [];
+  items.forEach((it) => {
+    const key = it.video || null;
+    const last = out[out.length - 1];
+    if (key && last && last.video === key) last.items.push(it);
+    else out.push({ video: key, items: [it] });
+  });
+  return out;
+}
+
+function WatchRow({ videoKey, at }) {
+  const v = (window.VIDEOS || {})[videoKey];
+  if (!(videoHref(v, at) || videoHref(v))) return null;
+  return (
+    <li className="lp-watchrow">
+      <span className="lp-kind lp-kind--none" aria-hidden="true" />
+      <span className="lp-rlabel"><WatchLink videoKey={videoKey} at={at} /></span>
+      <span className="lp-rlink lp-rlink--none" aria-hidden="true" />
     </li>
   );
 }
@@ -460,7 +486,14 @@ function ResourceSubList({ label, accent, items }) {
         <span>{label}</span>
       </h5>
       <ul className="lp-rlist">
-        {items.map((it, i) => <ResourceItem key={i} item={it} accent={accent} />)}
+        {groupByVideo(items).map((g, gi) => (
+          <React.Fragment key={gi}>
+            {g.items.map((it, i) => (
+              <ResourceItem key={i} item={it} accent={accent} watch={!!g.video && g.items.length === 1} />
+            ))}
+            {g.video && g.items.length > 1 && <WatchRow videoKey={g.video} at={g.items[0].at} />}
+          </React.Fragment>
+        ))}
       </ul>
     </div>
   );
@@ -1033,6 +1066,9 @@ function PhaseDetail({ phase, checkedMap, onToggleCheck, readiness, setReadiness
           background: var(--color-brand-blue); color: var(--color-white);
           display: grid; place-items: center; padding-left: 1px;
         }
+        .lp-watchrow .lp-kind--none { visibility: hidden; padding: 0; border: 0; margin: 0; }
+        .lp-watchrow .lp-rlabel { margin-top: -4px; }
+        .lp-watchrow .lp-watch { margin-left: 0; }
         .lp-watch:hover { color: var(--color-brand-black); }
         .lp-watch:hover .lp-watch__disc { background: var(--color-brand-black); }
 
