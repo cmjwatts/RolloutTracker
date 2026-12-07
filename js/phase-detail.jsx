@@ -559,7 +559,7 @@ function Step({ step, readiness, setReadiness }) {
 
 function PhaseResources({ phase }) {
   // One card, one link. Everything a phase points at lives on the Rollout
-  // Resources Hub (the EOS Worldwide pieces included), so this is a title,
+  // Roadmap site (the EOS Worldwide pieces included), so this is a title,
   // the button, and the list of what to look for there. Phase 1 shows cover
   // thumbnails; the other phases list plain titles.
   const r = phase.resources || {};
@@ -585,7 +585,7 @@ function PhaseResources({ phase }) {
           <span className="lp-pres__kicker">Free account. New resources are added regularly.</span>
         </div>
         <a className="btn btn--sm lp-hub__btn" href={window.ROLLOUT_LINKS.hub} target="_blank" rel="noopener">
-          Open the Rollout Resources Hub
+          Open Rollout Resources
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M3 9 L9 3 M9 3 H4 M9 3 V8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
           </svg>
