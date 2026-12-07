@@ -412,16 +412,15 @@ function VideoHead({ videoKey }) {
   return (
     <li className="lp-vhead-li">
       <a className="lp-vhead" href={href} target="_blank" rel="noopener" onClick={() => trackWatch(videoKey)}>
-        <span className="lp-vhead__disc" aria-hidden="true">
-          <svg width="10" height="10" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path d="M11 8 L24 16 L11 24 Z" fill="currentColor" />
-          </svg>
-        </span>
         <span className="lp-vhead__text">
           <span className="lp-vhead__label">Watch:</span>
           <span className="lp-vhead__title">{v.title}</span>
           {v.duration && <span className="lp-vhead__dur"> · {v.duration}</span>}
-          <LinkArrow />
+        </span>
+        <span className="lp-vhead__disc" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M11 8 L24 16 L11 24 Z" fill="currentColor" />
+          </svg>
         </span>
       </a>
     </li>
@@ -1050,24 +1049,25 @@ function PhaseDetail({ phase, checkedMap, onToggleCheck, readiness, setReadiness
         .lp-rlink--none { padding: 0; }
 
         /* Video line inside the Ninety list: spans all three grid columns and
-           reads like the "Read this:" line (icon, bold label, quiet text). */
+           reads like the "Read this:" line (bold label, quiet text), with the
+           play button at the right edge, in line with the rows' links. */
         .lp-vhead {
           grid-column: 1 / -1;
-          display: inline-flex; align-items: center; gap: 10px;
-          justify-self: start;
+          display: flex; align-items: center; gap: 10px;
+          justify-self: stretch;
           margin-top: 6px;
           font-size: 13.5px; line-height: 1.45; color: var(--fg-2);
           text-decoration: none;
         }
         .lp-rlist li:first-child .lp-vhead { margin-top: 0; }
         .lp-vhead__disc {
-          flex: 0 0 auto;
+          flex: 0 0 auto; margin-left: auto;
           width: 22px; height: 22px; border-radius: 50%;
           background: var(--color-brand-blue); color: var(--color-white);
           display: grid; place-items: center; padding-left: 1px;
         }
         .lp-vhead__text { display: inline; min-width: 0; }
-        .lp-vhead__text svg { color: var(--color-brand-blue); margin-left: 4px; vertical-align: -1px; }
+        .lp-vhead:hover .lp-vhead__disc { background: var(--color-brand-black); }
         .lp-vhead__label { font-weight: 700; color: var(--color-brand-blue); margin-right: 6px; white-space: nowrap; }
         .lp-vhead__title { color: var(--fg-1); font-weight: 500; }
         .lp-vhead__dur { color: var(--fg-2); }
