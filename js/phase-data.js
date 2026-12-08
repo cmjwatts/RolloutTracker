@@ -43,24 +43,26 @@ window.ROLLOUT_LINKS = {
 
 /* ------------------------------------------------------------------
    Rollout Series — Christine's Ninety how-to videos, one per key. Every
-   "Do this in Ninety" row points at one of these. All of them will live on
-   YouTube; youtubeId stays null until a video is published. Until then a
-   recorded video can carry tellaUrl, its edited cut on Tella, and "Watch"
-   links there instead (row "at" times stay plain text, since Tella links
-   don't deep-link to a time). With neither, the line is not rendered.
-   "part" is the number on the video's own title card.
+   "Do this in Ninety" row points at one of these. They live on YouTube in
+   Ashley's "Roll Out Ninety Across Your Organization" playlist (unlisted
+   until she flips it public); youtubeId is the video there, and "Watch"
+   deep-links to the row's "at" time. A video with no youtubeId yet can
+   carry tellaUrl, its edited cut on Tella, and "Watch" links there instead
+   (row "at" times stay plain text, since Tella links don't deep-link to a
+   time). With neither, the line is not rendered. "part" is the number on
+   the video's own title card.
 ------------------------------------------------------------------ */
 window.VIDEOS = {
-  overview:  { part: 1, title: "Rolling Out Ninety Across Your Organization",        duration: "1:10", youtubeId: null, tellaUrl: "https://www.tella.com/video/vid_cmwb7baop008v02pb8bpe4am6/view" },
+  overview:  { part: 1, title: "Rolling Out Ninety Across Your Organization",        duration: "1:10", youtubeId: "n_nqDGbnakc", tellaUrl: "https://www.tella.com/video/vid_cmwb7baop008v02pb8bpe4am6/view" },
   prep:      {          title: "Preparation in Ninety",                               duration: "3:02", youtubeId: null, tellaUrl: "https://www.tella.com/video/vid_cmw3r3oel00jv02lkd7b9evmf/view" },
-  setup:     { part: 2, title: "Setting Up Your Ninety Account: Teams, Roles, and Observers", duration: "4:45", youtubeId: null, tellaUrl: "https://www.tella.com/video/vid_cmwb7ipln001402ntchpc9md7/view" },
-  l10:       { part: 3, title: "Setting Up Your Team's Level 10 Meeting™",            duration: "6:21", youtubeId: null, tellaUrl: "https://www.tella.com/video/vid_cmwb7u3e901x502lj3xiqhfl9/view" },
-  quarterly: { part: 4, title: "Department Quarterly and Annual Planning",            duration: "4:36", youtubeId: null, tellaUrl: "https://www.tella.com/video/vid_cmwb8clez00a002mf00jmclqp/view" },
-  people:    { part: 5, title: "People Analyzer® and Quarterly Conversations",        duration: "7:04", youtubeId: null, tellaUrl: "https://www.tella.com/video/vid_cmx9exxru000w02rwbqd6e1ox/view" },
-  process:   { part: 6, title: "Core Process Documentation in Ninety",                duration: "3:00", youtubeId: null, tellaUrl: "https://www.tella.com/video/vid_cmwfcbju8009308lbb0bwg43x/view" },
+  setup:     { part: 2, title: "Setting Up Your Ninety Account: Teams, Roles, and Observers", duration: "4:45", youtubeId: "LeJRios_L6s", tellaUrl: "https://www.tella.com/video/vid_cmwb7ipln001402ntchpc9md7/view" },
+  l10:       { part: 3, title: "Setting Up Your Team's Level 10 Meeting™",            duration: "6:21", youtubeId: "I-BJrWC45SI", tellaUrl: "https://www.tella.com/video/vid_cmwb7u3e901x502lj3xiqhfl9/view" },
+  quarterly: { part: 4, title: "Department Quarterly and Annual Planning",            duration: "4:36", youtubeId: "-ow4KnLzZ20", tellaUrl: "https://www.tella.com/video/vid_cmwb8clez00a002mf00jmclqp/view" },
+  people:    { part: 5, title: "People Analyzer® and Quarterly Conversations",        duration: "7:04", youtubeId: "M3zryecWfU0", tellaUrl: "https://www.tella.com/video/vid_cmx9exxru000w02rwbqd6e1ox/view" },
+  process:   { part: 6, title: "Core Process Documentation in Ninety",                duration: "3:00", youtubeId: "1F5MkY07KJA", tellaUrl: "https://www.tella.com/video/vid_cmwfcbju8009308lbb0bwg43x/view" },
   sotc:      {          title: "State of the Company with Your Data",                 duration: null,   youtubeId: "4OIwDANO3wc" },
-  checkup:   {          title: "The Organizational Checkup® in Ninety",               duration: "5:53", youtubeId: null, tellaUrl: "https://www.tella.com/video/vid_cmx9fega7006g02qdh5xghrrk/view" },
-  insights:  {          title: "Insights: Progress Across Teams",                     duration: "3:52", youtubeId: null, tellaUrl: "https://www.tella.com/video/vid_cmx9f4ndv005l02qjhhb12ze1/view" },
+  checkup:   {          title: "The Organizational Checkup® in Ninety",               duration: "5:53", youtubeId: "5UsCD2DKcvU", tellaUrl: "https://www.tella.com/video/vid_cmx9fega7006g02qdh5xghrrk/view" },
+  insights:  {          title: "Insights: Progress Across Teams",                     duration: "3:52", youtubeId: "yz4S-T-3ZuE", tellaUrl: "https://www.tella.com/video/vid_cmx9f4ndv005l02qjhhb12ze1/view" },
 };
 
 /* ------------------------------------------------------------------
